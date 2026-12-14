@@ -1,0 +1,22 @@
+name: kontur-portal
+
+services:
+  portal:
+    build: .
+    image: kontur-portal:local
+    restart: unless-stopped
+    stdin_open: true   # нужен только для ввода учебного пароля при первом запуске
+    tty: true
+    ports:
+      - "127.0.0.1:8775:8775"
+    volumes:
+      - kontur_data:/app/runtime   # данные в томе Docker: для SQLite надёжнее, чем общая папка Windows
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8775/', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  kontur_data:

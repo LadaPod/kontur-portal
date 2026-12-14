@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+runtime/
+runtime_old/
+__pycache__/
+*.pyc
+*.log
+*.cmd
+check_access.py
+*.txt
+*.md
+Dockerfile
+docker-compose.yml
+.dockerignore
